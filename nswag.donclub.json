@@ -1,0 +1,20 @@
+{
+    "runtime": "Net80",
+    "documentGenerator": {
+        "fromDocument": {
+            "url": "http://localhost:5103/swagger/v1/swagger.json"
+        }
+    },
+    "codeGenerators": {
+        "openApiToTypeScriptClient": {
+            "className": "DonClubApiClient",
+            "template": "axios",
+            "generateClientClasses": true,
+            "generateClientInterfaces": true,
+            "useAbortSignal": true,
+            "typeStyle": "Interface",
+            "enumStyle": "Enum",
+            "output": "src/app/core/services/api-client.ts"
+        }
+    }
+}
