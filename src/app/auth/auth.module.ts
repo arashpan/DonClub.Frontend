@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Routes, RouterModule } from '@angular/router';
+import { FormsModule } from '@angular/forms';
 
 // shared module
 import { SharedModule } from 'src/shared.module';
@@ -13,6 +14,7 @@ import { CoverLockscreenComponent } from './cover-lockscreen';
 import { CoverLoginComponent } from './cover-login';
 import { CoverPasswordResetComponent } from './cover-password-reset';
 import { CoverRegisterComponent } from './cover-register';
+import { PostLoginRedirectComponent } from './post-login-redirect/post-login-redirect.component';
 
 const routes: Routes = [
     { path: 'auth/boxed-lockscreen', component: BoxedLockscreenComponent, data: { title: 'Boxed Lockscreen' } },
@@ -31,9 +33,10 @@ const routes: Routes = [
         data: { title: 'Cover Password Reset' },
     },
     { path: 'auth/cover-register', component: CoverRegisterComponent, data: { title: 'Cover Register' } },
+    { path: 'post-login', component: PostLoginRedirectComponent },
 ];
 @NgModule({
-    imports: [RouterModule.forChild(routes), CommonModule, SharedModule.forRoot()],
+    imports: [RouterModule.forChild(routes), CommonModule, SharedModule.forRoot(), FormsModule],
     declarations: [
         BoxedLockscreenComponent,
         BoxedPasswordResetComponent,

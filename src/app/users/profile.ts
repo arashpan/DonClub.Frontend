@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { toggleAnimation } from 'src/app/shared/animations';
 
 @Component({
@@ -6,5 +7,11 @@ import { toggleAnimation } from 'src/app/shared/animations';
     animations: [toggleAnimation],
 })
 export class ProfileComponent {
-    constructor() {}
+    role = 'User';
+
+    constructor(route: ActivatedRoute) {
+        route.data.subscribe((d) => {
+            this.role = d?.['role'] ?? 'User';
+        });
+    }
 }

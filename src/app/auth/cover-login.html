@@ -81,7 +81,7 @@
                         <h1 class="text-3xl font-extrabold uppercase !leading-snug text-primary md:text-4xl">Sign in</h1>
                         <p class="text-base font-bold leading-normal text-white-dark">Enter your email and password to login</p>
                     </div>
-                    <form class="space-y-5 dark:text-white" (submit)="router.navigate(['/'])">
+                    <!-- <form class="space-y-5 dark:text-white" (submit)="router.navigate(['/'])">
                         <div>
                             <label for="Email">Email</label>
                             <div class="relative text-white-dark">
@@ -109,6 +109,75 @@
                         <button type="submit" class="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]">
                             Sign in
                         </button>
+                    </form> -->
+
+                    <form class="space-y-5 dark:text-white" (ngSubmit)="$event.preventDefault()">
+                        <!-- پیام‌ها -->
+                        <div *ngIf="error" class="rounded-md border border-danger/30 bg-danger/10 px-4 py-3 text-danger">{{ error }}</div>
+                        <div *ngIf="info" class="rounded-md border border-primary/30 bg-primary/10 px-4 py-3 text-primary">{{ info }}</div>
+
+                        <!-- Step 1: Phone -->
+                        <ng-container *ngIf="step === 'phone'">
+                            <div>
+                                <label for="Phone">Phone</label>
+                                <div class="relative text-white-dark">
+                                    <input
+                                        id="Phone"
+                                        type="tel"
+                                        placeholder="Enter phone number"
+                                        class="form-input ps-10 placeholder:text-white-dark"
+                                        [(ngModel)]="phone"
+                                        name="phone"
+                                        autocomplete="tel"
+                                    />
+                                    <span class="absolute start-4 top-1/2 -translate-y-1/2">
+                                        <icon-phone />
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                (click)="onRequestOtp()"
+                                class="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]"
+                                [disabled]="loading"
+                            >
+                                {{ loading ? 'Sending...' : 'Send OTP' }}
+                            </button>
+                        </ng-container>
+
+                        <!-- Step 2: OTP -->
+                        <ng-container *ngIf="step === 'otp'">
+                            <div>
+                                <label for="Otp">OTP Code</label>
+                                <div class="relative text-white-dark">
+                                    <input
+                                        id="Otp"
+                                        type="text"
+                                        placeholder="Enter OTP"
+                                        class="form-input ps-10 placeholder:text-white-dark"
+                                        [(ngModel)]="otp"
+                                        name="otp"
+                                        inputmode="numeric"
+                                        autocomplete="one-time-code"
+                                    />
+                                    <span class="absolute start-4 top-1/2 -translate-y-1/2">
+                                        <icon-lock-dots [fill]="true" />
+                                    </span>
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                (click)="onVerifyOtp()"
+                                class="btn btn-gradient !mt-6 w-full border-0 uppercase shadow-[0_10px_20px_-10px_rgba(67,97,238,0.44)]"
+                                [disabled]="loading"
+                            >
+                                {{ loading ? 'Signing in...' : 'Sign in' }}
+                            </button>
+
+                            <button type="button" (click)="backToPhone()" class="btn btn-outline-primary w-full" [disabled]="loading">Change phone</button>
+                        </ng-container>
                     </form>
 
                     <div class="relative my-7 text-center md:mb-9">

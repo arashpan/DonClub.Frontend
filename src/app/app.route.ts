@@ -37,13 +37,40 @@ export const routes: Routes = [
         component: AppLayout,
         children: [
             // dashboard
-            { path: '', component: IndexComponent, data: { title: 'Sales Admin' } },
-            { path: 'analytics', component: AnalyticsComponent, data: { title: 'Analytics Admin' } },
-            { path: 'finance', component: FinanceComponent, data: { title: 'Finance Admin' } },
-            { path: 'crypto', component: CryptoComponent, data: { title: 'Crypto Admin' } },
+
+            //{ path: '', component: IndexComponent, data: { title: 'Sales Admin' } },
+            // ✅ Home (/) role-based redirect (Admin -> dashboard, others -> profile)
+            {
+                path: '',
+                pathMatch: 'full',
+                canActivate: [AuthGuard],
+                loadComponent: () => import('./auth/post-login-redirect/post-login-redirect.component').then((m) => m.PostLoginRedirectComponent),
+            },
+
+            // ✅ Admin Dashboard (only Admin/SuperUser)
+            {
+                path: 'admin/dashboard',
+                component: IndexComponent,
+                canActivate: [AuthGuard, RoleGuard],
+                data: { title: 'Admin Dashboard', roles: ['Admin', 'SuperUser'] },
+            },
+
+            {
+                path: 'analytics',
+                component: AnalyticsComponent,
+                canActivate: [AuthGuard, RoleGuard],
+                data: { title: 'Analytics Admin', roles: ['Admin', 'SuperUser'] },
+            },
+            {
+                path: 'finance',
+                component: FinanceComponent,
+                canActivate: [AuthGuard, RoleGuard],
+                data: { title: 'Finance Admin', roles: ['Admin', 'SuperUser'] },
+            },
+            { path: 'crypto', component: CryptoComponent, canActivate: [AuthGuard, RoleGuard], data: { title: 'Crypto Admin', roles: ['Admin', 'SuperUser'] } },
 
             // widgets
-            { path: 'widgets', component: WidgetsComponent, data: { title: 'Widgets' } },
+            { path: 'widgets', component: WidgetsComponent, canActivate: [AuthGuard, RoleGuard], data: { title: 'Widgets', roles: ['Admin', 'SuperUser'] } },
 
             // font-icons
             { path: 'font-icons', component: FontIconsComponent, data: { title: 'Font Icons' } },
@@ -88,6 +115,11 @@ export const routes: Routes = [
 
             // auth
             { path: '', loadChildren: () => import('./auth/auth.module').then((d) => d.AuthModule) },
+            {
+                path: 'post-login',
+                canActivate: [AuthGuard],
+                loadComponent: () => import('./auth/post-login-redirect/post-login-redirect.component').then((m) => m.PostLoginRedirectComponent),
+            },
         ],
     },
 ];

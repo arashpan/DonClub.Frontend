@@ -4,5 +4,5 @@
 
 export const environment = {
     production: false,
-    apiBaseUrl: 'http://localhost:5103/api', // اگر API توی HTTP هست: http://localhost:5103/api
+    apiBaseUrl: 'http://localhost:5103', // اگر API توی HTTP هست: http://localhost:5103/api
 };
